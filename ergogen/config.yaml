@@ -1,0 +1,370 @@
+meta:
+  engine: 4.1.0
+  author: Dinesh Salunke <dineshsalunke@consultbop.com>
+
+units:
+  u: 19 # 19mm MX spacing
+  kx: u
+  ky: u
+  px: kx + 4
+  py: ky + 4
+
+points:
+  mirror: &mirror
+    ref: matrix_inner_top
+    distance: 6u
+  zones:
+    matrix:
+      anchor:
+        shift: [40, -90]
+      rows:
+        bottom:
+          column_net: LPGND
+          mirror:
+            column_net: RPGND
+        home:
+          column_net: LPGND
+          mirror:
+            column_net: RPGND
+        top:
+          column_net: LPGND
+          mirror:
+            column_net: RPGND
+      columns:
+        mod:
+          rows:
+            bottom:
+              row_net: LPGP21
+              mirror:
+                row_net: RPGP13
+            home:
+              row_net: LPGP22
+              mirror:
+                row_net: RPGP12
+            top:
+              row_net: LPGP5
+              mirror:
+                row_net: RPGP11
+        pinky:
+          rows:
+            bottom:
+              row_net: LPGP19
+              mirror:
+                row_net: RPGP10
+            home:
+              row_net: LPGP20
+              mirror:
+                row_net: RPGP9
+            top:
+              row_net: LPGP4
+              mirror:
+                row_net: RPGP8
+        ring:
+          rows:
+            bottom:
+              row_net: LPGP6
+              mirror:
+                row_net: RPGP7
+            home:
+              row_net: LPGP10
+              mirror:
+                row_net: RPGP6
+            top:
+              row_net: LPGP11
+              mirror:
+                row_net: RPGP5
+          key:
+            stagger: 0.5u
+        middle:
+          rows:
+            bottom:
+              row_net: LPGP7
+              mirror:
+                row_net: RPGP4
+            home:
+              row_net: LPGP14
+              mirror:
+                row_net: RPGP3
+            top:
+              row_net: LPGP15
+              mirror:
+                row_net: RPGP2
+          key:
+            stagger: 0.25u
+        index:
+          rows:
+            bottom:
+              row_net: LPGP13
+              mirror:
+                row_net: RPGP17
+            home:
+              row_net: LPGP9
+              mirror:
+                row_net: RPGP19
+            top:
+              row_net: LPGP3
+              mirror:
+                row_net: RPGP21
+          key:
+            stagger: -0.25u
+        inner:
+          rows:
+            bottom:
+              row_net: LPGP12
+              mirror:
+                row_net: RPGP18
+            home:
+              row_net: LPGP8
+              mirror:
+                row_net: RPGP20
+            top:
+              row_net: LPGP2
+              mirror:
+                row_net: RPGP22
+    thumbs:
+      anchor:
+        ref: matrix_index_bottom
+        shift: [0.5u, -1.25u]
+      columns:
+        near:
+          rows:
+            home:
+              row_net: LPGP17
+              mirror:
+                row_net: RPGP16
+          key:
+            splay: -5
+        home:
+          rows:
+            home:
+              row_net: LPGP18
+              mirror:
+                row_net: RPGP14
+          key:
+            splay: -15
+            spread: 1.15u
+            origin: [-0.5u, -0.5u]
+        far:
+          rows:
+            home:
+              row_net: LPGP16
+              mirror:
+                row_net: RPGP15
+          key:
+            splay: -15
+            spread: 1.15u
+            origin: [-0.5u, -0.5u]
+      rows:
+        home:
+          column_net: LPGND
+          mirror:
+            column_net: RPGND
+
+outlines:
+  raw:
+    - what: rectangle
+      where: true
+      size: [u, u]
+  keys:
+    - what: rectangle
+      where: true
+      size: [kx-0.5, ky-0.5]
+  left_board:
+    - what: polygon
+      operation: stack
+      fillet: 2
+      points:
+        - ref: matrix_mod_top
+          shift: [-0.5px, 0.5py]
+        - ref: matrix_pinky_top
+          shift: [0.3px, 0.5py]
+        - ref: matrix_pinky_top
+          shift: [0.3px, 0.95py]
+        - ref: matrix_ring_top
+          shift: [0.3px, 0.55py]
+        - ref: matrix_ring_top
+          shift: [0.3px, 0.75py]
+        - ref: matrix_middle_top
+          shift: [0.5px, 0.55py]
+        - ref: matrix_middle_top
+          shift: [0.5px, 0.3py]
+        - ref: matrix_index_top
+          shift: [3.1px, 0.5py]
+        - ref: matrix_index_bottom
+          shift: [3.1px, -1.65py]
+        - ref: matrix_index_bottom
+          shift: [2.5px, -2.5py]
+
+        - ref: matrix_inner_bottom
+          shift: [0.45px, -1.75py]
+
+        - ref: thumbs_near_home
+          shift: [-0.5px, -0.5py]
+        - ref: matrix_index_bottom
+          shift: [-.1px, -0.9py]
+
+        - ref: matrix_mod_bottom
+          shift: [-.5px, -0.5py]
+  right_board:
+    - what: polygon
+      operation: stack
+      fillet: 2
+      points:
+        - ref: mirror_matrix_mod_top
+          shift: [-0.5px, 0.5py]
+        - ref: mirror_matrix_pinky_top
+          shift: [0.3px, 0.5py]
+        - ref: mirror_matrix_pinky_top
+          shift: [0.3px, 0.95py]
+        - ref: mirror_matrix_ring_top
+          shift: [0.3px, 0.55py]
+        - ref: mirror_matrix_ring_top
+          shift: [0.3px, 0.75py]
+        - ref: mirror_matrix_middle_top
+          shift: [0.5px, 0.55py]
+        - ref: mirror_matrix_middle_top
+          shift: [0.5px, 0.3py]
+        - ref: mirror_matrix_index_top
+          shift: [3.1px, 0.5py]
+        - ref: mirror_matrix_index_bottom
+          shift: [3.1px, -1.65py]
+        - ref: mirror_matrix_index_bottom
+          shift: [2.5px, -2.5py]
+
+        - ref: mirror_matrix_inner_bottom
+          shift: [0.45px, -1.75py]
+
+        - ref: mirror_thumbs_near_home
+          shift: [-0.5px, -0.5py]
+        - ref: mirror_matrix_index_bottom
+          shift: [-.1px, -0.9py]
+
+        - ref: mirror_matrix_mod_bottom
+          shift: [-.5px, -0.5py]
+  board:
+    - name: left_board
+    - operation: stack
+      name: right_board
+pcbs:
+  thobnator:
+    outlines:
+      main:
+        outline: board
+    footprints:
+      # Switches
+      swithes:
+        what: mx
+        where: true
+        params:
+          keycaps: true
+          reverse: false
+          hotswap: true
+          from: "{{column_net}}"
+          to: "{{row_net}}"
+
+      left_trrs:
+        what: trrs_pj320a
+        where:
+          ref: matrix_inner_bottom
+          shift: [2.75u, -0.75u]
+          rotate: -90
+        params:
+          SL: LPRX
+          R1: LPGND
+          R2: LPTX
+          TP: LPVCC
+      right_trrs:
+        what: trrs_pj320a
+        where:
+          ref: mirror_matrix_inner_bottom
+          shift: [2.75u, -0.75u]
+          rotate: -90
+        params:
+          SL: RPTX
+          R1: RPGND
+          R2: RPRX
+          TP: RPVCC
+      left_pipico:
+        what: pipico
+        where:
+          ref: matrix_inner_top
+          shift: [1.75u, -0.76u]
+        params:
+          GP0: LPTX
+          GP1: LPRX
+          GP2: LPGP2
+          GP3: LPGP3
+          GP4: LPGP4
+          GP5: LPGP5
+          GP6: LPGP6
+          GP7: LPGP7
+          GP8: LPGP8
+          GP9: LPGP9
+          GP10: LPGP10
+          GP11: LPGP11
+          GP12: LPGP12
+          GP13: LPGP13
+          GP14: LPGP14
+          GP15: LPGP15
+          GP16: LPGP16
+          GP17: LPGP17
+          GP18: LPGP18
+          GP19: LPGP19
+          GP20: LPGP20
+          GP21: LPGP21
+          GP22: LPGP22
+          GP26: LPGP26
+          GP27: LPGP27
+          GP28: LPGP28
+          RUN: LPRUN
+          ADC_VREF: LPADC_VREF
+          V3V3_OUT: LPV3V3_OUT
+          V3V3_EN: LPV3V3_EN
+          VSYS: LPVCC
+          VBUS: LPVBUS
+          GND: LPGND
+          AGND: LPAGND
+          SWCLK: LPSWCLK
+          SWDIO: LPSWDIO
+      right_pipico:
+        what: pipico
+        where:
+          ref: mirror_matrix_inner_top
+          shift: [1.75u, -0.76u]
+        params:
+          GP0: RPTX
+          GP1: RPRX
+          GP2: RPGP2
+          GP3: RPGP3
+          GP4: RPGP4
+          GP5: RPGP5
+          GP6: RPGP6
+          GP7: RPGP7
+          GP8: RPGP8
+          GP9: RPGP9
+          GP10: RPGP10
+          GP11: RPGP11
+          GP12: RPGP12
+          GP13: RPGP13
+          GP14: RPGP14
+          GP15: RPGP15
+          GP16: RPGP16
+          GP17: RPGP17
+          GP18: RPGP18
+          GP19: RPGP19
+          GP20: RPGP20
+          GP21: RPGP21
+          GP22: RPGP22
+          GP26: RPGP26
+          GP27: RPGP27
+          GP28: RPGP28
+          RUN: RPRUN
+          ADC_VREF: RPADC_VREF
+          V3V3_OUT: RPV3V3_OUT
+          V3V3_EN: RPV3V3_EN
+          VSYS: RPVCC
+          VBUS: RPVBUS
+          GND: RPGND
+          AGND: RPAGND
+          SWCLK: RPSWCLK
+          SWDIO: RPSWDIO

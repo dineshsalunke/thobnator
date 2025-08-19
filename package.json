@@ -1,0 +1,20 @@
+{
+    "name": "thobnator",
+    "version": "1.0.0",
+    "main": "index.js",
+    "scripts": {
+        "build": "ergogen --clean -o ergogen/outputs ergogen",
+        "cp_pcb": "cp ./ergogen/outputs/pcbs/thobnator.kicad_pcb ./kicad/thobnator.kicad_pcb",
+        "watch": "nodemon --exec 'npm run build && npm run cp_pcb' -e \"yaml\""
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "description": "",
+    "dependencies": {
+        "ergogen": "^4.1.0"
+    },
+    "devDependencies": {
+        "nodemon": "^3.1.10"
+    }
+}
