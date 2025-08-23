@@ -34,43 +34,43 @@ points:
         mod:
           rows:
             bottom:
-              row_net: LPGP21
+              row_net: LPGP19
+              mirror:
+                row_net: RPGP19
+            home:
+              row_net: LPGP13
               mirror:
                 row_net: RPGP13
-            home:
-              row_net: LPGP22
-              mirror:
-                row_net: RPGP12
             top:
-              row_net: LPGP5
+              row_net: LPGP7
               mirror:
-                row_net: RPGP11
+                row_net: RPGP7
         pinky:
           rows:
             bottom:
-              row_net: LPGP19
+              row_net: LPGP18
               mirror:
-                row_net: RPGP10
+                row_net: RPGP18
             home:
-              row_net: LPGP20
+              row_net: LPGP12
               mirror:
-                row_net: RPGP9
+                row_net: RPGP12
             top:
-              row_net: LPGP4
+              row_net: LPGP6
               mirror:
-                row_net: RPGP8
+                row_net: RPGP6
         ring:
           rows:
             bottom:
-              row_net: LPGP6
+              row_net: LPGP17
               mirror:
-                row_net: RPGP7
+                row_net: RPGP17
             home:
-              row_net: LPGP10
-              mirror:
-                row_net: RPGP6
-            top:
               row_net: LPGP11
+              mirror:
+                row_net: RPGP11
+            top:
+              row_net: LPGP5
               mirror:
                 row_net: RPGP5
           key:
@@ -78,49 +78,49 @@ points:
         middle:
           rows:
             bottom:
-              row_net: LPGP7
+              row_net: LPGP16
+              mirror:
+                row_net: RPGP16
+            home:
+              row_net: LPGP10
+              mirror:
+                row_net: RPGP10
+            top:
+              row_net: LPGP4
               mirror:
                 row_net: RPGP4
-            home:
-              row_net: LPGP14
-              mirror:
-                row_net: RPGP3
-            top:
-              row_net: LPGP15
-              mirror:
-                row_net: RPGP2
           key:
             stagger: 0.25u
         index:
           rows:
             bottom:
-              row_net: LPGP13
+              row_net: LPGP15
               mirror:
-                row_net: RPGP17
+                row_net: RPGP15
             home:
               row_net: LPGP9
               mirror:
-                row_net: RPGP19
+                row_net: RPGP9
             top:
               row_net: LPGP3
               mirror:
-                row_net: RPGP21
+                row_net: RPGP3
           key:
             stagger: -0.25u
         inner:
           rows:
             bottom:
-              row_net: LPGP12
+              row_net: LPGP14
               mirror:
-                row_net: RPGP18
+                row_net: RPGP14
             home:
               row_net: LPGP8
               mirror:
-                row_net: RPGP20
+                row_net: RPGP8
             top:
               row_net: LPGP2
               mirror:
-                row_net: RPGP22
+                row_net: RPGP2
     thumbs:
       anchor:
         ref: matrix_index_bottom
@@ -129,17 +129,17 @@ points:
         near:
           rows:
             home:
-              row_net: LPGP17
+              row_net: LPGP22
               mirror:
-                row_net: RPGP16
+                row_net: RPGP22
           key:
             splay: -5
         home:
           rows:
             home:
-              row_net: LPGP18
+              row_net: LPGP21
               mirror:
-                row_net: RPGP14
+                row_net: RPGP21
           key:
             splay: -15
             spread: 1.15u
@@ -147,9 +147,9 @@ points:
         far:
           rows:
             home:
-              row_net: LPGP16
+              row_net: LPGP20
               mirror:
-                row_net: RPGP15
+                row_net: RPGP20
           key:
             splay: -15
             spread: 1.15u
