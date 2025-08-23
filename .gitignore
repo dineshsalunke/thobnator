@@ -1,1 +1,6 @@
 node_modules
+
+thobnator-backups
+.kicad_pro*
+*.kicad_pcb.lck
+fp-info-cache
