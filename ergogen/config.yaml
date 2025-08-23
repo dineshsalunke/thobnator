@@ -275,7 +275,7 @@ pcbs:
         what: trrs_pj320a
         where:
           ref: matrix_inner_bottom
-          shift: [2.75u, -0.75u]
+          shift: [2.7u, -0.75u]
           rotate: -90
         params:
           SL: LPRX
@@ -286,7 +286,7 @@ pcbs:
         what: trrs_pj320a
         where:
           ref: mirror_matrix_inner_bottom
-          shift: [2.75u, -0.75u]
+          shift: [2.7u, -0.75u]
           rotate: -90
         params:
           SL: RPTX
