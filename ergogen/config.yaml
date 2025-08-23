@@ -16,7 +16,7 @@ points:
   zones:
     matrix:
       anchor:
-        shift: [40, -90]
+        shift: [38, -95]
       rows:
         bottom:
           column_net: LPGND
